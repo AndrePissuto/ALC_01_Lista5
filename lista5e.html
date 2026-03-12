@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lista5 - &&</title>
+</head>
+<body>
+
+    <div>
+        <h3>Ex 1</h3>
+        Qual é a temperatura atual: <input type="number" name="" id="ipt_temperatura_atual">
+        <button onclick="temperatura()">Ver situação</button>
+        <div id="out_temperatura"></div>
+    </div>
+
+    <div>
+        <h3>Ex 2</h3>
+        Renda: <input type="number" name="" id="ipt_renda"><br>
+        Renda total familiar: <input type="number" name="" id="ipt_renda_familiar"><br>
+        <button onclick="auxilio()">Verificar ajuda</button>
+        <div id="out_renda"></div>
+    </div>
+
+    <div>
+        <h3>Ex 3</h3>
+        qual a sua nota: <input type="number" name="" id="ipt_nota"><br>
+        <button onclick="nota()">Avaliar aluno</button>
+        <div id="out_nota"></div>
+    </div>
+
+    <div>
+        <h3>Ex 4</h3>
+        qual hora do dia você acessa a netflix: <input type="number" name="" id="ipt_netflix"><br>
+        <button onclick="netflix()">Ver recomendação</button>
+        <div id="out_netflix"></div>
+    </div>
+
+    <div>
+        <h3>Ex 5</h3>
+        qual a nota: <input type="number" name="" id="ipt_nota_aluno"><br>
+        <button onclick="notaAluno()">Avaliar aluno</button>
+        <div id="out_notaAluno"></div>
+    </div>
+
+
+
+</body>
+</html>
+
+<script>
+
+    function temperatura(){
+        let temperatura = Number(ipt_temperatura_atual.value)
+        
+        if(temperatura >= 21 && temperatura <= 24){
+            out_temperatura.innerHTML = "Temperatura confortável :D" 
+        }else{
+            out_temperatura.innerHTML = "Temperatura desconfortável :C" 
+        }
+    }
+
+    function auxilio(){
+        let renda = Number(ipt_renda.value)
+        let rendaFamiliar = Number(ipt_renda_familiar.value)
+
+        if(renda <= 1500 && rendaFamiliar <= 2100){
+            out_renda.innerHTML = "Você terá direito!"
+        }else{
+            out_renda.innerHTML = "Você NÃO terá direito"
+        }
+
+    }
+
+    function nota(){
+         if(Number(ipt_nota.value) >= 0 && Number(ipt_nota.value) <= 10){
+            out_nota.innerHTML = "Nota válida!"
+         }else{
+            out_nota.innerHTML = "Onde já se viu nota menor que 0 e maior que 10?!"
+         }
+    }
+
+    function netflix(){
+        let hora = Number(ipt_netflix.value)
+
+        
+        if(hora >= 19 && hora <= 21 ){
+            out_netflix.innerHTML = `Não é recomendável que você assista sua série favorita no horário ${hora}`
+        }
+        else{
+            out_netflix.innerHTML = `O horário ${hora} é adequado para assistir sua série favorita!`
+        }
+    }
+
+    function notaAluno(){
+
+        if(Number(ipt_nota_aluno.value) < 6){
+            out_notaAluno.innerHTML = "Aluno não aprovado"
+        }
+        if(Number(ipt_nota_aluno.value) >= 8.5 && Number(ipt_nota_aluno.value) <= 10){
+            out_notaAluno.innerHTML = "Aluno exemplar"
+        }
+        if(Number(ipt_nota_aluno.value) >= 6 && Number(ipt_nota_aluno.value) < 8.5){
+            out_notaAluno.innerHTML = "Aluno comum e aprovado"
+
+        }
+
+out_notaAluno
+    }
+
+    
+
+
+
+
+
+
+
+
+
+</script>
