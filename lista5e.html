@@ -43,6 +43,40 @@
         <div id="out_notaAluno"></div>
     </div>
 
+    <div>
+        <h3>Ex 6</h3>
+        qual a nota: <input type="number" name="" id="ipt_nota_alunoex6"><br>
+        qual a sua frequencia: <input type="number" name="" id="ipt_frequencia"><br>
+        <button onclick="notaFrequencia()">Avaliar aluno</button>
+        <div id="out_notaFrequencia"></div>
+    </div>
+
+    <div>
+        <h3>Ex 7</h3>
+        qual o seu login: <input type="text" name="" id="ipt_login"><br>
+        qual a sua senha: <input type="password" name="" id="ipt_senha"><br>
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <div>
+        <h3>Ex 8</h3>
+        qual o seu login: <input type="text" name="" id="ipt_loginex8"><br>
+        qual a sua senha: <input type="password" name="" id="ipt_senhaex8"><br>
+        qual o seu codigo de segurança: <input type="password" name="" id="ipt_cod"><br>
+        <button onclick="loginex8()">Entrar</button>
+    </div>
+
+    <div>
+        <h3>Ex 9</h3>
+        Qual altura inicial: <input type="number" name="" id="ipt_intervalo_inicial"><br>
+        Qual altura final: <input type="number" name="" id="ipt_intervalo_final"><br>
+        qual o nome do piloto: <input type="text" name="" id="ipt_nome"><br>
+        qual o seu nome: <input type="text" name="" id="ipt_nome"><br>
+        qual o seu codigo de segurança: <input type="password" name="" id="ipt_cod"><br>
+        <button onclick="loginex8()">Entrar</button>
+    </div>
+
+
 
 
 </body>
@@ -108,11 +142,32 @@
 out_notaAluno
     }
 
-    
+    function notaFrequencia(){
+        if(Number(ipt_nota_alunoex6.value) <= 6 && Number(ipt_frequencia.value) >= 75){
+            alert("Parabens!! Aprovado")
+        }
+        else{
+            alert("Infelizmente nao foi dessa vez")
+        }
+    }
 
+    function login(){
+        if(ipt_login.value == "SPTech" && ipt_senha.value == "digital"){
+            alert("Usuário autenticado com sucesso")
+        }
+        else{
+            alert("Falha na autenticação")
+        }
+    }
 
-
-
+    function loginex8(){
+        if(ipt_loginex8.value == "SPTech" && ipt_senhaex8.value == "digital" && ipt_cod.value == "123"){
+            alert("Usuário autenticado com sucesso")
+        }
+        else{
+            alert("Falha na autenticação")
+        }
+    }
 
 
 
