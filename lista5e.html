@@ -71,12 +71,17 @@
         Qual altura inicial: <input type="number" name="" id="ipt_intervalo_inicial"><br>
         Qual altura final: <input type="number" name="" id="ipt_intervalo_final"><br>
         qual o nome do piloto: <input type="text" name="" id="ipt_nome"><br>
-        qual o seu nome: <input type="text" name="" id="ipt_nome"><br>
-        qual o seu codigo de segurança: <input type="password" name="" id="ipt_cod"><br>
-        <button onclick="loginex8()">Entrar</button>
+        qual a altura do piloto: <input type="number" name="" id="ipt_altura"><br>
+        <button onclick="corrida()">Verificar candidato</button>
+        <div id="out_corrida"></div>
     </div>
 
-
+    <div>
+        <h3>Ex 10</h3>
+        Quantas passagens: <input type="number" name="" id="ipt_passagens"><br>
+        <button onclick="passagem()">Comprar</button>
+        <div id="out_passagem"></div>
+    </div>
 
 
 </body>
@@ -169,8 +174,46 @@ out_notaAluno
         }
     }
 
+    function corrida(){
+        let alturaInicial = Number(ipt_intervalo_inicial.value)
+        let alturaFinal = Number(ipt_intervalo_final.value)
+        let nomePiloto = ipt_nome.value
+        let alturaPiloto = Number(ipt_altura.value)
 
 
+        if(alturaInicial > 1 && alturaFinal > alturaInicial){
+            if(alturaPiloto >= alturaInicial && alturaPiloto <= alturaFinal){
+                out_corrida.innerHTML += `O candidato ${nomePiloto}, com altura de ${alturaPiloto} metros, participará do processo de seleção de piloto<br>`
+            }
+            else{
+                out_corrida.innerHTML += `Infelizmente, o candidato ${nomePiloto}, com altura de ${alturaPiloto} metros, não atende os requisitos da seleção<br>`
 
+            }
+        }
+        else{
+            out_corrida.innerHTML += "Intervalo da altura de seleção é inválida! A altura inicial deve ser maior que 1 e a altura final deve ser maior que a altura inicia<br>"
+
+        }
+    } 
+
+    function passagem(){
+        let passagens = Number(ipt_passagens.value)
+        let valorPassagens = passagens * 4.40
+
+        if(passagens >= 8 && passagens <= 50){
+            if(passagens >= 8 && passagens <= 19){
+                valorPassagens = valorPassagens - valorPassagens * 0.03
+            }else if(passagens >= 20 && passagens <= 49){
+                valorPassagens = valorPassagens - valorPassagens * 0.05
+
+            }else {
+                valorPassagens = valorPassagens - valorPassagens * 0.07
+            }
+            out_passagem.innerHTML = `o valor das passagens sairão por: R$${valorPassagens.toFixed(2)}`
+        }
+        else{
+            alert("Quantidade inválida para o Fidelidade!");
+        }        
+    }
 
 </script>
