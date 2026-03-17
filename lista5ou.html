@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lista - ||</title>
+</head>
+
+<body>
+    <div>
+        Qual fruta chegou a mesa <input id="ipt_fruta" type="text">
+        <button onclick="fruta()">Vai comer?</button>
+    </div>
+
+    <div>
+        nota ENEM <input id="ipt_enem" type="number">
+        nota no vestibular <input id="ipt_vestibular" type="number">
+        <button onclick="Enem()">Avaliação</button>
+    </div>
+
+    <div>
+        Renda Individual <input id="ipt_rendaIndividual">
+        Renda Familiar <input id="ipt_rendaFamiliar">
+        <button onclick="Covid()">Terei Beneficio?</button>
+    </div>
+
+    <div>
+        Qual modo de pagamento? <input id="ipt_FormaPagamento" type="text">
+        <button onclick="pagamento()">Analisar Compra</button>
+    </div>
+
+    <div>
+        temperatura atual <input id="ipt_temperatura">
+        <button onclick="temperatura()">Analisar Clima</button>
+    </div>
+
+    <div>
+        Meio de Transporte: <input id="ipt_transporte" type="text">
+        <button onclick="Transporte()">Calcular Cansaço</button>
+    </div>
+
+    <div>
+        Meio de Transporte: <input id="ipt_transporte" type="text">
+        Distância da Casa <input id="ipt_dtCasa" type="number">
+        <button onclick="cansaco()">Calcular Cansaço</button>
+    </div>
+
+    <div>
+        Nome da Empresa: <input id="ipt_empresa" type="text">
+        Valor da Bolsa: <input id="ipt_bolsa">
+        Valor VR <input id="ipt_Vlvr">
+        Tempo de deslocamento <input id="ipt_deslocamento">
+        <button onclick="Estagio()">É preferida?</button>
+        <div id="out_estagio"></div>
+    </div>
+
+    <div>
+        Marca da TV: <input id="ipt_Marca" type="text">
+        Preço da TV: <input id="ipt_preco">
+        <button onclick="Televisao()">Analisar Compra</button>
+        <div id="out_televisao"></div>
+    </div>
+
+</body>
+
+</html>
+
+<script>
+
+    function fruta() {
+        if (ipt_fruta.value == 'uva' || ipt_fruta.value == 'abacaxi') {
+            alert(`Sim, vai comer ${ipt_fruta.value}`);
+        }
+        else {
+            alert(`A fruta ${ipt_fruta.value} ela não come"`);
+        }
+    }
+
+    function Enem() {
+        let ENEM = Number(ipt_enem.value);
+        let Vestibular = Number(ipt_vestibular.value);
+
+        if (ENEM >= 800 || Vestibular >= 700) {
+            alert(`Parábens, aprovadooooo!`);
+        }
+        else {
+            alert(`Tente semestre que vem`);
+        }
+    }
+
+    function Covid() {
+        let Individual = Number(ipt_rendaIndividual.value);
+        let Familiar = Number(ipt_rendaFamiliar.value);
+
+        if (Individual <= 2000 || Familiar <= 3000) {
+            alert(`Você terá direito a auxilio`);
+        }
+        else {
+            alert(`Sem direito a auxilio`);
+        }
+    }
+
+    function pagamento() {
+        if (ipt_FormaPagamento.value == 'Dinheiro' || ipt_FormaPagamento.value == 'Cartão de débito') {
+            alert(`Você terá que pagar a vista`);
+        }
+        else if (ipt_FormaPagamento.value == 'Boleto' || ipt_FormaPagamento.value == 'Cartão de crédito') {
+            alert(`Pagamaento poderá ser Parcelado`);
+        }
+    }
+
+    function temperatura() {
+        let Temp = Number(ipt_temperatura.value);
+
+        if (Temp == 21 || Temp == 22 || Temp == 23 || Temp == 24) {
+
+        }
+        else if (Temp < 21) {
+            alert(`As pessoas vão ter Hipotermia`);
+        }
+        else if (Temp > 24) {
+            alert(`As pessoas vão derreter`);
+        }
+    }
+
+    function Transporte() {
+        if (ipt_transporte.value == 'Carro' || ipt_transporte.value == 'Uber') {
+            alert(`Tá tranquilo`);
+        }
+        else if ((ipt_transporte.value == 'Metro' || ipt_transporte.value == 'Onibus')) {
+            alert(`Um pouco cansado`);
+        }
+        else if (ipt_transporte.value == 'Bicicleta') {
+            alert(`Vish... vive cansado`);
+        }
+    }
+
+    function cansaco() {
+        let dtCasa = ipt_dtCasa.value;
+        if (dtCasa <= 10) {
+            if (ipt_transporte.value == 'Carro' || ipt_transporte.value == 'Onibus' || ipt_transporte.value == 'Metro') {
+                alert(`Tá tranks`);
+            }
+            else {
+                alert(`É... um pouco cansado`);
+            }
+        }
+        else {
+            if (ipt_transporte.value == 'Carro') {
+                alert(`É... um pouco cansado...`);
+            }
+            else if (ipt_transporte.value == 'Metro' || ipt_transporte.value == 'Onibus') {
+                alert(`Bem cansado...`);
+            }
+            else if (ipt_transporte.value == 'Bicicleta') {
+                alert(`Só o pó`);
+            }
+        }
+    }
+
+    function Estagio() {
+        let ValorBolsa = Number(ipt_bolsa.value);
+        let ValorVR = Number(ipt_Vlvr.value);
+        let Deslocamento = Number(ipt_deslocamento.value);
+
+        if (ValorBolsa >= 1800 || ValorVR <= 20 || Deslocamento <= 30) {
+            out_estagio.innerHTML = `A empresa ${ipt_empresa.value} é uma de suas preferências`;
+        }
+        else {
+            out_estagio.innerHTML = `A empresa ${ipt_empresa.value} está fora da sua lista`;
+        }
+    }
+
+    function Televisao(){
+        let PrecoTV = Number(ipt_preco.value);
+        let MarcaTV = ipt_Marca.value;
+
+        if(PrecoTV < 800 || PrecoTV > 2000)
+        {
+            alert(`TV fora da faixa de preço`);
+            if(PrecoTV < 800)
+            {
+                out_televisao.innerHTML = `Preço baixo demais`;
+            } 
+            else if (PrecoTV > 2000)
+            {
+                out_televisao.innerHTML = `TV cara demais, infelizmente`;
+            }
+        }
+        else if (MarcaTV == 'Mondial' || MarcaTV == 'Britania')
+        {
+            alert(`Na faixa de preço, porém marca não confiável`);
+        }
+        else if (MarcaTV == 'LG' || MarcaTV == 'Samsung')
+        {
+            alert(`Essa TV pode entrar na sua lista`);
+        }
+
+    
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
